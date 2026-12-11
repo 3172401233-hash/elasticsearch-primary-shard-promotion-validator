@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elasticsearch-primary-shard-promotion-validator"
+version = "1.0.0"
+description = "Deterministic validator and fenced reference protocol for Elasticsearch-style primary shard promotion during concurrent failover, relocation, mapping and alias updates."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+primary-shard-promotion-validator = "shard_promotion_validator.acceptance:main"
+
+[tool.setuptools.packages.find]
+include = ["shard_promotion_validator*"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
